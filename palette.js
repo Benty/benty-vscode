@@ -42,6 +42,35 @@ const darkDefault = {
   highlightLow: "#21374A",
   highlightMed: "#2C4863",
   highlightHigh: "#324F6E",
+  focus: "#2C4863",
+  cursor: "#818891",
+}
+
+const magic = {
+  base: '#191A22',
+  panel: '#12131C',
+  toolbar: '#12131C',
+  overlay: '#21222C',
+  border: '#2A2B36',
+  muted: '#96979E',
+  subtle: '#747579',
+  text: '#FFFFFF',
+  yellow: colors.yellow,
+  green: colors.green,
+  lime: colors.lime,
+  lightgreen: colors.lightgreen,
+  gold: colors.gold,
+  foam: "#9ccfd8",
+  blue: colors.blue,
+  cyan: colors.cyan,
+  purple: colors.purple,
+  pink: colors.pink,
+  orange: colors.orange,
+  highlightLow: '#1D1E27',
+  highlightMed: '#2C2D37',
+  highlightHigh: '#343540',
+  focus: '#585BC1',
+  cursor: '#9B9EE0',
 }
 
 const dark = {
@@ -67,97 +96,19 @@ const dark = {
   highlightLow: "#0F212D",
   highlightMed: "#0E202A",
   highlightHigh: "#1F4662",
+  focus: "#0E202A",
+  cursor: "#818891",
 }
 
-const palette = {
-  base: {
-    darkDefault: darkDefault.base,
-    dark: dark.base,
-  },
-  panel: {
-    darkDefault: darkDefault.panel,
-    dark: dark.panel
-  },
-  toolbar: {
-    darkDefault: darkDefault.toolbar,
-    dark: dark.toolbar
-  },
-  overlay: {
-    darkDefault: darkDefault.overlay,
-    dark: dark.overlay
-  },
-  border: {
-    darkDefault: darkDefault.border,
-    dark: dark.border
-  },
-  muted: {
-    darkDefault: darkDefault.muted,
-    dark: dark.muted
-  },
-  subtle: {
-    darkDefault: darkDefault.subtle,
-    dark: dark.subtle
-  },
-  text: {
-    darkDefault: darkDefault.text,
-    dark: dark.text
-  },
-  yellow: {
-    darkDefault: darkDefault.yellow,
-    dark: dark.yellow
-  },
-  green: {
-    darkDefault: darkDefault.green,
-    dark: dark.green
-  },
-  lime: {
-    darkDefault: darkDefault.lime,
-    dark: dark.lime
-  },
-  lightgreen: {
-    darkDefault: darkDefault.lightgreen,
-    dark: dark.lightgreen
-  },
-  gold: {
-    darkDefault: darkDefault.gold,
-    dark: dark.gold
-  },
-  foam: {
-    darkDefault: darkDefault.foam,
-    dark: dark.foam
-  },
-  blue: {
-    darkDefault: darkDefault.blue,
-    dark: dark.blue
-  },
-  cyan: {
-    darkDefault: darkDefault.cyan,
-    dark: dark.cyan
-  },
-  purple: {
-    darkDefault: darkDefault.purple,
-    dark: dark.purple
-  },
-  pink: {
-    darkDefault: darkDefault.pink,
-    dark: dark.pink
-  },
-  orange: {
-    darkDefault: darkDefault.orange,
-    dark: dark.orange
-  },
-  highlightLow: {
-    darkDefault: darkDefault.highlightLow,
-    dark: dark.highlightLow
-  },
-  highlightMed: {
-    darkDefault: darkDefault.highlightMed,
-    dark: dark.highlightMed
-  },
-  highlightHigh: {
-    darkDefault: darkDefault.highlightHigh,
-    dark: dark.highlightHigh
-  },
-}
+const palette = Object.fromEntries(
+  Object.keys(darkDefault).map((role) => [
+    role,
+    {
+      darkDefault: darkDefault[role],
+      dark: dark[role],
+      magic: magic[role],
+    },
+  ])
+)
 
 export default palette
